@@ -1,0 +1,228 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html>\
+\
+<head>\
+\
+<meta name="viewport" content="width=device-width, initial-scale=1">\
+\
+<style>\
+\
+body\{\
+font-family:Arial;\
+background:#f5f7fa;\
+text-align:center;\
+padding-top:60px;\
+\}\
+\
+h1\{\
+font-size:40px;\
+\}\
+\
+.container\{\
+display:flex;\
+justify-content:center;\
+gap:40px;\
+margin-top:50px;\
+\}\
+\
+.card\{\
+width:260px;\
+height:180px;\
+background:white;\
+border-radius:15px;\
+box-shadow:0 6px 20px rgba(0,0,0,0.1);\
+display:flex;\
+flex-direction:column;\
+justify-content:center;\
+align-items:center;\
+cursor:pointer;\
+font-size:20px;\
+\}\
+\
+.card:hover\{\
+transform:scale(1.05);\
+\}\
+\
+form\{\
+margin-top:40px;\
+\}\
+\
+input\{\
+display:block;\
+margin:10px auto;\
+padding:10px;\
+width:250px;\
+font-size:16px;\
+\}\
+\
+button\{\
+padding:12px 25px;\
+background:#0ea5b7;\
+border:none;\
+color:white;\
+font-size:16px;\
+border-radius:6px;\
+\}\
+\
+</style>\
+\
+</head>\
+\
+<body>\
+\
+<h1>Welcome to Outsourced</h1>\
+<p>Please select an option</p>\
+\
+<div class="container">\
+\
+<div class="card" onclick="showVisitor()">Visitor</div>\
+\
+<div class="card" onclick="showStaff()">Staff Check-In</div>\
+\
+<div class="card" onclick="showDelivery()">Delivery</div>\
+\
+</div>\
+\
+<div id="formArea"></div>\
+\
+<script>\
+\
+const API = "PASTE_SCRIPT_URL_HERE"\
+\
+function reset()\{\
+\
+document.getElementById("formArea").innerHTML=""\
+\
+\}\
+\
+function showVisitor()\{\
+\
+document.getElementById("formArea").innerHTML=\
+\
+`\
+<form onsubmit="submitVisitor(event)">\
+\
+<input id="vname" placeholder="Visitor Name" required>\
+\
+<input id="vcompany" placeholder="Company">\
+\
+<input id="vperson" placeholder="Person Visiting">\
+\
+<input id="vpurpose" placeholder="Purpose">\
+\
+<button type="submit">Submit</button>\
+\
+</form>\
+`\
+\
+\}\
+\
+function submitVisitor(e)\{\
+\
+e.preventDefault()\
+\
+fetch(API,\{\
+method:"POST",\
+body:JSON.stringify(\{\
+type:"visitor",\
+name:document.getElementById("vname").value,\
+company:document.getElementById("vcompany").value,\
+person:document.getElementById("vperson").value,\
+purpose:document.getElementById("vpurpose").value\
+\})\
+\})\
+\
+alert("Visitor Registered")\
+\
+reset()\
+\
+\}\
+\
+function showStaff()\{\
+\
+document.getElementById("formArea").innerHTML=\
+\
+`\
+<form onsubmit="submitStaff(event)">\
+\
+<input id="sname" placeholder="Employee Name" required>\
+\
+<input id="sdept" placeholder="Department">\
+\
+<button type="submit">Check In</button>\
+\
+</form>\
+`\
+\
+\}\
+\
+function submitStaff(e)\{\
+\
+e.preventDefault()\
+\
+fetch(API,\{\
+method:"POST",\
+body:JSON.stringify(\{\
+type:"staff",\
+name:document.getElementById("sname").value,\
+department:document.getElementById("sdept").value\
+\})\
+\})\
+\
+alert("Check-in Recorded")\
+\
+reset()\
+\
+\}\
+\
+function showDelivery()\{\
+\
+document.getElementById("formArea").innerHTML=\
+\
+`\
+<form onsubmit="submitDelivery(event)">\
+\
+<input id="dcourier" placeholder="Courier Name">\
+\
+<input id="dcompany" placeholder="Courier Company">\
+\
+<input id="dreceiver" placeholder="Package For">\
+\
+<button type="submit">Log Delivery</button>\
+\
+</form>\
+`\
+\
+\}\
+\
+function submitDelivery(e)\{\
+\
+e.preventDefault()\
+\
+fetch(API,\{\
+method:"POST",\
+body:JSON.stringify(\{\
+type:"delivery",\
+courier:document.getElementById("dcourier").value,\
+company:document.getElementById("dcompany").value,\
+receiver:document.getElementById("dreceiver").value\
+\})\
+\})\
+\
+alert("Delivery Logged")\
+\
+reset()\
+\
+\}\
+\
+</script>\
+\
+</body>\
+</html>}
